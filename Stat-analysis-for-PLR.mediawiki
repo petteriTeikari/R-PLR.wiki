@@ -1,0 +1,27 @@
+Run
+
+https://github.com/petteriTeikari/R-PLR/blob/master/PLR_stats/RUN_stats.R
+
+**Note! No auto-installation of libraries, get the packages installed manually now**
+
+You need the following on your computer to have the correct diagnoses
+
+`XLS_filename = 'Master_File_De-Identified_Copy_For_Petteri.xlsx'
+
+In the end the `RUN_stats.R` is just a script calling another wrapper `STAT.wrapper.R` (https://github.com/petteriTeikari/R-PLR/blob/master/PLR_stats/STAT_wrapper.R)
+
+In which, you could change tthis line:
+
+`parameters[['factors_keep']][[parameters[['main_factor']]]] = 
+        c('Control', 'NTG', 'POAG')`
+
+to e.g.
+
+`parameters[['factors_keep']][[parameters[['main_factor']]]] = 
+        c('Control', 'AD', 'POAG')
+
+to compare Controls, AD and POAG patients and you could plot the following features to have some idea of the features
+
+```R
+parameters[['features']] = c('MaxConstr', 'QuickPhasic', '6SecondPIPR', 'SlopesON_2_phasic', 
+                              'SlopesOFF_2_phasic', 'DFA_Hest', 'MFDFA_spectrum_width_hq', 'MFDFA_spectrum_peak_hq')
