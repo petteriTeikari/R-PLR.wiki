@@ -191,26 +191,41 @@ or at some point even deploy this as web application (would be debugged a lot be
 in the `.csv`
 
 *time_onsetZero* zero when first light pulse is ON
+
 *pupil* is the final denoised now
+
 *pupil_raw* what comes out of the machine
+
 *pupil_outlier_corrected* outliers removed, so NaN for the outliers
+
 *missForest* the imputed the NaNs with missForest, this I used for denoising
+
 
 ### EMD Decomposition
 
 *CEEMD_IMF_1-endIndex* the IMFs out from CEEMD
+
 *residue* is essentially the trend, leftover from the decomposition
+
 *hinstfreq* instantaneous frequency (Hilbert time-frequency done from these)
+
 *hamp* instantaneous amp (Hilbert time-frequency done from these)
+
 
 ### manually defined "novel" signals from combining the IMFs
 
 *noiseNorm* summing the noise IMFs that individually were normally distributed
+
 *noiseNonNorm* summing the noise IMFs that individually were non-normally distributed
+
 *hiFreq* some of the high frequencies combined (assumed to be physiological)
+
 *loFreq* some of the low frequencies
+
 *base* not exactly DC, name taken from image decomposition (base, detail for HDR tonemapping)
+
 *denoised* is now the same as pupil
+
 
 ### LOWESS-based quick'n'dirty decomposition
 
@@ -219,6 +234,7 @@ in the `.csv`
 ### Derivatives of the size
 
 *velocity* 1st derivate of the pupil size
+
 *acceleration* 2nd derivate of the pupil size
 
 ### Errors
