@@ -1,3 +1,7 @@
+# Clone the whole thing
+
+See main repo for [instructions](https://github.com/petteriTeikari/R-PLR)
+
 # How-to-use
 
 In theory the PLR files could be analyzed end-to-end from you putting the _"BR"_ to the Dropbox folder and then running that script:
