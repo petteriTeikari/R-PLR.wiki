@@ -61,6 +61,8 @@ path = '/home/petteri/Dropbox/manuscriptDrafts/pupilArtifactsConditioning/PLR_CO
 
 Run `R-PLR/apps_Shiny/inspect_outliers/server.R`
 
+_Note!_ if the Shiny App crashes, you need to STOP it before trying to run again
+
 #### Example walk-throughs
 
 Have a look of the videos.
