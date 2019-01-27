@@ -135,7 +135,7 @@ This decomposition is good for denoising, and then the loFreq / hiFreq decomposi
 
 `batch.EMD.decomposition()`
 
-**NOTE!** This is quite heavy computation and requires some time. Each file can be computed using individual core/thread so you save some time if you process multiple files.
+**NOTE!** This is quite heavy computation and requires some time. Each file can be computed using individual core/thread so you save some time if you process multiple files. For example using one thread (of Intel i7-7700K) on Windows 10 for the 3 test files takes around 6 minutes 12 second [~2 minutes per file] (so you might want to go toilet or for a coffee here, and when doing serious processing, leave this for overnight number crunching).
 
 ## 5b) Again check for how to combine the IMFs
 
