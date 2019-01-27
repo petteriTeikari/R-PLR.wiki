@@ -1,4 +1,6 @@
-# Clone the whole thing
+# Clone the Repository
+
+**Do not** just download single files and expect that the code will work
 
 See main repo for [instructions](https://github.com/petteriTeikari/R-PLR)
 
@@ -12,13 +14,8 @@ In theory the PLR files could be analyzed end-to-end from you putting the _"BR"_
 
 You can go line-by-line with `Run Selected Line(s) Ctrl+Enter`, you might end up having problems with `line 18`: `import.and.install.libraries(paths)` which tries to check if you have all the libraries installed and auto-install them. 
 
-You need to tweak the 3 paths manually as they now refer to my paths:
+You need to tweak your path locations, to point the code to your data ([/config/paths.csv](https://github.com/petteriTeikari/R-PLR/blob/master/config/paths.csv)). At the moment it supports one path pair for Unix (e.g. Ubuntu, Mac, etc.) systems and one pair of Windows paths. You could add a third column there and tweak the code if you a lot of different users with different paths.
 
-```R
-paths[['RPLR']][['base']] = '/home/petteri/Dropbox/manuscriptDrafts/pupilArtifactsConditioning/PLR_CODE/R-PLR'
-paths[['data_in']][['base']] = '/home/petteri/Dropbox/LABs/SERI/PLR_Folder/DATA'
-paths[['data_out']][['base']] = '/home/petteri/Dropbox/LABs/SERI/PLR_Folder/DATA_OUT'
-```
 ## Use the TEST DATA
 
 If you do not access to full "database" (folder containing all the recording folders), extract the `test_PLR_data_180815.zip` from the folder `test_data` for example to folder `../TEST_IN` (can be whatever location, but now the initial path is set to this making your life slightly easier)
@@ -32,7 +29,9 @@ paths[['data_in']][['base']] = file.path(paths[['RPLR']][['base']], '..', 'TEST_
 paths[['data_out']][['base']] = file.path(paths[['RPLR']][['base']], '..', 'TEST_OUT', fsep = .Platform$file.sep) 
 ```
 
-And make sure that the file `Master_File_De-Identified_Copy_For_Petteri.xlsx` is found from the `../` (one folder down) in relation to the `TEST_IN` 
+And make sure that the file `Master_File_De-Identified_Copy_For_Petteri.xlsx` is found from the `../` (one folder down) in relation to the `TEST_IN`.
+
+*If you are debugging* this repository, might be a good practice to delete the `TEST_OUT` before you start again to make sure that the glitches are not coming from old files.
 
 ### How to contribute to the development
 
@@ -59,7 +58,9 @@ Not the most intelligent algorithm at the moment
 path = '/home/petteri/Dropbox/manuscriptDrafts/pupilArtifactsConditioning/PLR_CODE/TEST_OUT/outlier_free'
 ```
 
-Run `R-PLR/apps_Shiny/inspect_outliers/server.R`
+Run `R-PLR/apps_Shiny/inspect_outliers/server.R` and remember the set the **mode** manually to **'outlier'** at this point instead of **'imputation'**
+
+![EMD Example](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/outlier_mode.png "outlier mode")
 
 _Note!_ if the Shiny App crashes, you need to STOP it before trying to run again
 
@@ -73,6 +74,12 @@ Have a look of the videos.
 1st column sets the ROI Zoom, 2nd column either includes red points, or excludes blue points, 3rd column could be updated dynamically with the line connection the points (TODO!)
 
 Basically do your corrections, or push directly `Save to Disk` if there are no errors, and then push the `Reload` (upper panel). The disk saving automatically moves the processed away from input, and the Reload just reads in the next undone file.  
+
+When you have done all the files in the "Review" folder, some lazy programmer did not handle the situation with no incomng files left that well, and you will get this which is OK. 
+
+![EMD Example](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/shiny_app_crash.png "Shiny App crash")
+
+*Note!* The Shiny Apps in general do not crash very well, and you have to hit the **Red Stop** button manually now (see upper right corner above), to run your next part. If you do not manually stop this, and you try to do the `batch.PLR.resample()`, it seems that the processing takes very long time while in reality it does not go anywhere.
 
 ## 3) Resample to the same time vector
 
@@ -90,7 +97,7 @@ Imputes the missing values with MissForest. Takes some time for many files
 
 Again if the imputation have hallucinated weird stuff especially for long durations of missing data, the machine learning will have harder time coping with this, so **please check again**
 
-Run `R-PLR/apps_Shiny/inspect_outliers/server.R` with the `mode` set to `imputation`
+Run `R-PLR/apps_Shiny/inspect_outliers/server.R` with the **`mode`** set to **`imputation`**
 
 #### IDEA
 
