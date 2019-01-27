@@ -60,7 +60,7 @@ path = '/home/petteri/Dropbox/manuscriptDrafts/pupilArtifactsConditioning/PLR_CO
 
 Run `R-PLR/apps_Shiny/inspect_outliers/server.R` and remember the set the **mode** manually to **'outlier'** at this point instead of **'imputation'**
 
-![outlier mode](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/outlier_mode.png "outlier mode")
+![outlier mode](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/outlier_mode.PNG "outlier mode")
 
 _Note!_ if the Shiny App crashes, you need to STOP it before trying to run again
 
@@ -77,7 +77,7 @@ Basically do your corrections, or push directly `Save to Disk` if there are no e
 
 When you have done all the files in the "Review" folder, some lazy programmer did not handle the situation with no incomng files left that well, and you will get this which is OK. 
 
-![Shiny App Crash](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/shiny_app_crash.png "Shiny App crash")
+![Shiny App Crash](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/shiny_app_crash.PNG "Shiny App crash")
 
 *Note!* The Shiny Apps in general do not crash very well, and you have to hit the **Red Stop** button manually now (see upper right corner above), to run your next part. If you do not manually stop this, and you try to do the `batch.PLR.resample()`, it seems that the processing takes very long time while in reality it does not go anywhere.
 
@@ -105,7 +105,7 @@ We are using the traces eventually for modelling with machine learning, so it is
 
 Run `R-PLR/apps_Shiny/inspect_outliers/server.R` with the **`mode`** set to **`imputation`**
 
-![outlier mode](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/imputation_mode.png "imputation mode")
+![outlier mode](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/imputation_mode.PNG "imputation mode")
 
 #### IDEA
 
