@@ -60,7 +60,7 @@ path = '/home/petteri/Dropbox/manuscriptDrafts/pupilArtifactsConditioning/PLR_CO
 
 Run `R-PLR/apps_Shiny/inspect_outliers/server.R` and remember the set the **mode** manually to **'outlier'** at this point instead of **'imputation'**
 
-![EMD Example](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/outlier_mode.png "outlier mode")
+![outlier mode](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/outlier_mode.png "outlier mode")
 
 _Note!_ if the Shiny App crashes, you need to STOP it before trying to run again
 
@@ -73,11 +73,11 @@ Have a look of the videos.
 
 1st column sets the ROI Zoom, 2nd column either includes red points, or excludes blue points, 3rd column could be updated dynamically with the line connection the points (TODO!)
 
-Basically do your corrections, or push directly `Save to Disk` if there are no errors, and then push the `Reload` (upper panel). The disk saving automatically moves the processed away from input, and the Reload just reads in the next undone file.  
+Basically do your corrections, or push directly `Save to Disk` if there are no errors, and then push the "Save to disk" and `Reload` (upper panel). The disk saving automatically moves the processed away from input, and the Reload just reads in the next undone file.  
 
 When you have done all the files in the "Review" folder, some lazy programmer did not handle the situation with no incomng files left that well, and you will get this which is OK. 
 
-![EMD Example](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/shiny_app_crash.png "Shiny App crash")
+![Shiny App Crash](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/shiny_app_crash.png "Shiny App crash")
 
 *Note!* The Shiny Apps in general do not crash very well, and you have to hit the **Red Stop** button manually now (see upper right corner above), to run your next part. If you do not manually stop this, and you try to do the `batch.PLR.resample()`, it seems that the processing takes very long time while in reality it does not go anywhere.
 
@@ -89,7 +89,11 @@ Not actually interpolating/resampling, just re-arranging the samples to common t
 
 ## 4) Imputes the missing values (NAs)
 
-Imputes the missing values with MissForest. Takes some time for many files
+Imputes the missing values with [missForest](https://www.rdocumentation.org/packages/missForest/versions/1.4). Takes some time for many files, and this method uses Random Forest machine learning approach to "guess" what the missing values should be doing a better job than simple Kalman filtering or mean-based imputation. *Note!* This should be improved at some point as well, as there is no one-size fits all imputation method.
+
+![missForest Example](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/missForest.jpg "missForest")
+
+Akbar K Waljee *et al.* (2013), [http://dx.doi.org/10.1136/bmjopen-2013-002847](http://dx.doi.org/10.1136/bmjopen-2013-002847)
 
 `batch.AnalyzeAndReImpute()`
 
@@ -97,7 +101,11 @@ Imputes the missing values with MissForest. Takes some time for many files
 
 Again if the imputation have hallucinated weird stuff especially for long durations of missing data, the machine learning will have harder time coping with this, so **please check again**
 
+We are using the traces eventually for modelling with machine learning, so it is important that the traces are good quality especially considering that sample sizes are quite small.
+
 Run `R-PLR/apps_Shiny/inspect_outliers/server.R` with the **`mode`** set to **`imputation`**
+
+![outlier mode](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/imputation_mode.png "imputation mode")
 
 #### IDEA
 
@@ -115,6 +123,7 @@ mode = 'imputation'
 ```
 Basically do your corrections, or push directly `Save to Disk` if there are no errors, and then push the `Reload` (upper panel). The disk saving automatically moves the processed away from input, and the Reload just reads in the next undone file.  
 
+Again, **stop the app manually** after last file (until someone fixes this :p )
 
 ## 4c) Re-impute the values after manual check
 
