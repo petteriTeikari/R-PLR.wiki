@@ -137,6 +137,26 @@ This decomposition is good for denoising, and then the loFreq / hiFreq decomposi
 
 **NOTE!** This is quite heavy computation and requires some time. Each file can be computed using individual core/thread so you save some time if you process multiple files. For example using one thread (of Intel i7-7700K) on Windows 10 for the 3 test files takes around 6 minutes 12 second [~2 minutes per file] (so you might want to go toilet or for a coffee here, and when doing serious processing, leave this for overnight number crunching).
 
+With more cores, you get the job done slightly faster:
+
+![EMD multicore](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/CEEMD_40threads.png "EMD multicore")
+
+*with Dual-CPU ([E5-2630 v4](https://www.cpubenchmark.net/cpu.php?cpu=Intel+Xeon+E5-2630+v4+%40+2.20GHz&id=2758)) motherboard ([Asus Z10PE-D16 WS](https://www.tweaktown.com/reviews/6866/asus-z10pe-d8-ws-dual-cpu-intel-c612-workstation-motherboard-review/index.html))* it took 21 minutes for 40 files (~31.5 seconds per file, 4x speedup only over single file on i7-7700K). 
+
+![Linux System](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/linux_system.png " Linux System")
+
+**Note 1!** That the each core/thread takes one file, so if you only have one file to process, there is no speedup from multiple cores. 
+
+**Note 2!** The [CEEMD](https://www.rdocumentation.org/packages/hht/versions/2.1.3/topics/CEEMD) algorithm itself (we used from [hht package](https://cran.r-project.org/web/packages/hht/index.html)can be "parallelized" as it is an ensemble method running multiple independent `trials` for the decomposition and averaging those runs. But you would need to tweak the package itself, or ask the author to do it if I understood the implementation correctly.
+
+**Update possible, January 2019** You could update the "backend CEEMD" to the efficient C `libeemb` implementation (with R and Python interfaces) that can split the CEEMD to multiple cores, and shorten your coffee break per each file.
+
+![CEEMD optimization](https://github.com/petteriTeikari/R-PLR/blob/master/documentation/images/CEEMD_improvement.png " CEEMD optimization")
+
+Conveniently we have 1981 data samples per file, so in the benchmark above, the hht CEEMD took 500 seconds for 2,000 samples whereas the one-thread `Rlibeemd` was done already in 1 second and the parallel `Rlibeemd` in 300 milliseconds (~1667x speedup) [Intel Quad-Core [i7-4770](https://www.cpubenchmark.net/cpu.php?cpu=Intel+Core+i7-4770+%40+3.40GHz&id=1907) 3.40 GHz CPU]
+
+*Introducing libeemd: A program package for performing the ensemble empirical mode decomposition* https://arxiv.org/abs/1707.00487 - [cited by 18 articles](https://scholar.google.com/scholar?um=1&ie=UTF-8&lr&cites=14316609957636222288) P. J. J. Luukko · J. Helske · E. Räsänen (2017)
+
 ## 5b) Again check for how to combine the IMFs
 
 TODO! This should be automagicated (do a simple Random Forest classifier or something), should be rather simple, rather than wasting someone's time for this.
