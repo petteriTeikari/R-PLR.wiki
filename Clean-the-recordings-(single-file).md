@@ -6,7 +6,7 @@ See main repo for [instructions](https://github.com/petteriTeikari/R-PLR)
 
 # How-to-use
 
-In theory the PLR files could be analyzed end-to-end from you putting the _"BR"_ to the Dropbox folder and then running that script:
+In theory the PLR files could be analyzed end-to-end from you putting the _"_BR"_ to the Dropbox folder and then running that script:
 
 [https://github.com/petteriTeikari/R-PLR/blob/master/clean_and_reconstruct_all_PLR.R](https://github.com/petteriTeikari/R-PLR/blob/master/clean_and_reconstruct_all_PLR.R)
 
