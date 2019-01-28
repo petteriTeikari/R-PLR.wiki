@@ -147,7 +147,7 @@ With more cores, you get the job done slightly faster:
 
 **Note 1!** That the each core/thread takes one file, so if you only have one file to process, there is no speedup from multiple cores. 
 
-**Note 2!** The [CEEMD](https://www.rdocumentation.org/packages/hht/versions/2.1.3/topics/CEEMD) algorithm itself (we used from [hht package](https://cran.r-project.org/web/packages/hht/index.html)can be "parallelized" as it is an ensemble method running multiple independent `trials` for the decomposition and averaging those runs. But you would need to tweak the package itself, or ask the author to do it if I understood the implementation correctly.
+**Note 2!** The [CEEMD](https://www.rdocumentation.org/packages/hht/versions/2.1.3/topics/CEEMD) algorithm itself (we used from [hht package](https://cran.r-project.org/web/packages/hht/index.html) can be "parallelized" as it is an ensemble method running multiple independent `trials` for the decomposition and averaging those runs. But you would need to tweak the package itself, or ask the author to do it if I understood the implementation correctly.
 
 **Update possible, January 2019** You could update the "backend CEEMD" to the efficient C `libeemb` implementation (with R and Python interfaces) that can split the CEEMD to multiple cores, and shorten your coffee break per each file.
 
